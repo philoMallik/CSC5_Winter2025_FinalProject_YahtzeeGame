@@ -1,0 +1,31 @@
+Yahtzee Rules
+-------------
+Object of the game:
+The object of Yahtzee is to obtain the highest score from throwing 5 dice.
+The game consists of 13 rounds. In each round, you roll the dice and then score the roll
+in one of 13 categories. For each round you get two rerolls for your dice. each reroll,
+you can choose which dices to reroll from all dice. You must score once in each category.
+The score is determined by a different rule for each category.
+The game ends once all 13 categories have been scored. The player with highest score wins.
+---------------------------------------------------------------------------------------------
+Upper Section scoring:
+For the first 5 category you count how many of the chosen dice is rolled and add them.
+(ex: for Aces, you add all ones for the score)
+For first bonus you score 35 points if the total for first five category exceed 63.
+
+Lower Section scoring:
+1. 3 of a kind: if you roll 3 dice with same value, you add all dice for score.
+		else you score zero.
+2. 4 of a kind: if you roll 4 dice with same value, you add all dice for score.
+		else you score zero.
+3. Full house : if you roll 3 dice showing same value and the other two showing same value.
+		score is 25. else you score zero.
+4. Sequence of 4: if you roll 4 dice with 4 consecutive values, you score 30. else you score
+		zero.
+5. Sequence of 5: if you roll 5 dice with 5 consecutive values, you score 30. else you score
+		zero.
+6. Yahtzee    : if youn score 5 dice of the six with same value, you score 50. also any 
+		additional yahtzee can be used on other categories and will add 100 to the 
+		score for each.
+7. Chance     : Add the value of all dice for values.
+---------------------------------------------------------------------------------------------
