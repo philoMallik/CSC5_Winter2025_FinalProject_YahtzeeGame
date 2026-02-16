@@ -24,9 +24,7 @@ void rolldice(int[],const int);
 void printWinner(int[][20],string []);
 void sort2PArrays(int [],string [],int);
 void printhighscore(string,int[][20],string []);
-
-
-
+void printScoresheet(string [],int [][20],int);
 bool checkCat(int,int,int [][20],int []);
 //Execution begins here
 int main(int argv, char **argc){
@@ -45,7 +43,7 @@ int main(int argv, char **argc){
     int strSize;
     int sumOfRolls;      //Adding all rolls together. Make it easier for other calculation.
     int plyrsCat[4][20]; //Varibles to store the score in each category for each player
-    char dice[4];        //Number doesn't reflect the order of dice just to know which dice to 
+    int dice;            //Number doesn't reflect the order of dice just to know which dice to 
     string plyrNms[4];   //Variable to store player names
     string wnrNme,rules;
     string hsPlyr[5];
@@ -142,7 +140,9 @@ int main(int argv, char **argc){
         plyrsCat[i][18]=plyrsCat[i][6]+plyrsCat[i][7]+plyrsCat[i][8]+plyrsCat[i][9]+plyrsCat[i][10]+plyrsCat[i][11]+plyrsCat[i][12]+plyrsCat[i][16];
         plyrsCat[i][19]=plyrsCat[i][15]+plyrsCat[i][18];
     }
-    
+    //printing scoresheet
+    printScoresheet(plyrNms,plyrsCat,nOfPlyrs);
+
     //calculating the winner for this game
     printWinner(plyrsCat,plyrNms);
 
@@ -188,7 +188,7 @@ void rolldice(int roll[], const int max){
         int dice[5];
         cout <<"Press any charcter to Roll dice."; 
         cin.get();
-        cin.ignore();
+        //cin.ignore();
         cout <<endl;
         roll[0] =(rand()%6)+1; // Generates a number between 1 and 6 for the dice roll
         roll[1] =(rand()%6)+1;
@@ -202,11 +202,11 @@ void rolldice(int roll[], const int max){
                         cin >>reroll;
                         if (reroll==0)i=max;
                         else if(reroll>5)cout<<"wrong input. max 5 dice."<<endl;
-                }while(reroll<5);
+                }while(reroll<0||reroll>5);
                 cout <<"Which dice you want to reroll. (write the numbers from 1 to 6 with Space in between)"<<endl;
                 for(int i=0;i<reroll;i++){
-                        cin>>dice[i];
-                        roll[dice[i]]=(rand()%6)+1;
+                        cin>>dice;
+                        roll[dice-1]=(rand()%6)+1;
                 }
                 cout <<"You rolled "<<roll[0]<<","<<roll[1]<<","<<roll[2]<<","<<roll[3]<<" and "<<roll[4]<<"."<<endl;
                 i++;
@@ -218,6 +218,7 @@ void printWinner(int plyrCat[][20],string names[]){
                 score[i]=plyrCat[i][19];
         }
         sort2PArrays(score,names,4);
+        cout<<"The winner is "<<names[0]<<"with score "<<score[0]<<"."<<endl;
 }
 void sort2PArrays(int scores[],string names[],int size){
         int tempI;
@@ -327,4 +328,55 @@ bool checkCat(int plyrNum,int catNum,int plyrsCat[][20],int roll[]){
                 default: return false;
         }
         return true;
+}
+void printScoresheet(string plyrs[],int cats[][20],int pCount){
+    //print to screen
+    cout <<setw(14)<<"Upper Sec."  <<setw(14)<<"Score req."  <<setw(14)<<plyrs[0]   <<setw(14)<<plyrs[1]   <<(pCount>2?plyrs[2]   :".")<<(pCount>3?plyrs[3]   :".")<<endl;
+    cout <<setw(14)<<"Aces"        <<setw(14)<<"Count 1s"    <<setw(14)<<cats[0][0] <<setw(14)<<cats[1][0] <<(pCount>2?cats[2][0] :'.')<<(pCount>3?cats[3][0] :'.')<<endl;;
+    cout <<setw(14)<<"Twos"        <<setw(14)<<"Count 2s"    <<setw(14)<<cats[0][1] <<setw(14)<<cats[1][1] <<(pCount>2?cats[2][1] :'.')<<(pCount>3?cats[3][1] :'.')<<endl;
+    cout <<setw(14)<<"Threes"      <<setw(14)<<"Count3s"     <<setw(14)<<cats[0][2] <<setw(14)<<cats[1][2] <<(pCount>2?cats[2][2] :'.')<<(pCount>3?cats[3][2] :'.')<<endl;
+    cout <<setw(14)<<"Fours"       <<setw(14)<<"Count 4s"    <<setw(14)<<cats[0][3] <<setw(14)<<cats[1][3] <<(pCount>2?cats[2][3] :'.')<<(pCount>3?cats[3][3] :'.')<<endl;
+    cout <<setw(14)<<"Fives"       <<setw(14)<<"Count 5s"    <<setw(14)<<cats[0][4] <<setw(14)<<cats[1][4] <<(pCount>2?cats[2][4] :'.')<<(pCount>3?cats[3][4] :'.')<<endl;
+    cout <<setw(14)<<"Sixes"       <<setw(14)<<"Count 6s"    <<setw(14)<<cats[0][5] <<setw(14)<<cats[1][5] <<(pCount>2?cats[2][5] :'.')<<(pCount>3?cats[3][5] :'.')<<endl;
+    cout <<setw(14)<<"Tot. Score"  <<setw(14)<<"Total"       <<setw(14)<<cats[0][13]<<setw(14)<<cats[1][13]<<(pCount>2?cats[2][13]:'.')<<(pCount>3?cats[3][13]:'.')<<endl;
+    cout <<setw(14)<<"Bonus points"<<setw(14)<<"Score 35"    <<setw(14)<<cats[0][14]<<setw(14)<<cats[1][14]<<(pCount>2?cats[2][14]:'.')<<(pCount>3?cats[3][14]:'.')<<endl;
+    cout <<setw(14)<<"Total sec."  <<setw(14)<<"Total"       <<setw(14)<<cats[0][15]<<setw(14)<<cats[1][15]<<(pCount>2?cats[2][15]:'.')<<(pCount>3?cats[3][15]:'.')<<endl;
+    cout <<setw(14)<<"Lower Sec"<<endl;
+    cout <<setw(14)<<"3 of a kind" <<setw(14)<<"Add all dice"<<setw(14)<<cats[0][6] <<setw(14)<<cats[1][6] <<(pCount>2?cats[2][6] :'.')<<(pCount>3?cats[3][6] :'.')<<endl;
+    cout <<setw(14)<<"4 of a kind" <<setw(14)<<"Add all dice"<<setw(14)<<cats[0][7] <<setw(14)<<cats[1][7] <<(pCount>2?cats[2][7] :'.')<<(pCount>3?cats[3][7] :'.')<<endl;
+    cout <<setw(14)<<"Full House"  <<setw(14)<<"Score 25"    <<setw(14)<<cats[0][8] <<setw(14)<<cats[1][8] <<(pCount>2?cats[2][8] :'.')<<(pCount>3?cats[3][8] :'.')<<endl;
+    cout <<setw(14)<<"Seq. of 4"   <<setw(14)<<"Score 30"    <<setw(14)<<cats[0][9] <<setw(14)<<cats[1][9] <<(pCount>2?cats[2][9] :'.')<<(pCount>3?cats[3][9] :'.')<<endl;
+    cout <<setw(14)<<"Seq. of 5"   <<setw(14)<<"Score 40"    <<setw(14)<<cats[0][10]<<setw(14)<<cats[1][10]<<(pCount>2?cats[2][10]:'.')<<(pCount>3?cats[3][10]:'.')<<endl;
+    cout <<setw(14)<<"Yahtzee"     <<setw(14)<<"Score 50"    <<setw(14)<<cats[0][11]<<setw(14)<<cats[1][11]<<(pCount>2?cats[2][11]:'.')<<(pCount>3?cats[3][11]:'.')<<endl;
+    cout <<setw(14)<<"Chance"      <<setw(14)<<"Add all dice"<<setw(14)<<cats[0][12]<<setw(14)<<cats[1][12]<<(pCount>2?cats[2][12]:'.')<<(pCount>3?cats[3][12]:'.')<<endl;
+    cout <<setw(14)<<"Ext. Yahtzee"<<setw(14)<<"Ext. Yahtzee"<<setw(14)<<cats[0][17]<<setw(14)<<cats[1][17]<<(pCount>2?cats[2][17]:'.')<<(pCount>3?cats[3][17]:'.')<<endl;
+    cout <<setw(14)<<"Bonus"       <<setw(14)<<"100 each"    <<setw(14)<<cats[0][16]<<setw(14)<<cats[1][16]<<(pCount>2?cats[2][16]:'.')<<(pCount>3?cats[3][16]:'.')<<endl;
+    cout <<setw(14)<<"Total sec."  <<setw(14)<<"Total"       <<setw(14)<<cats[0][18]<<setw(14)<<cats[1][18]<<(pCount>2?cats[2][18]:'.')<<(pCount>3?cats[3][18]:'.')<<endl;
+    cout <<setw(14)<<"Grand total" <<setw(14)<<"Final Score" <<setw(14)<<cats[0][19]<<setw(14)<<cats[1][19]<<(pCount>2?cats[2][19]:'.')<<(pCount>3?cats[3][19]:'.')<<endl;
+    //print to file
+    ofstream outputFile;
+    outputFile.open("scoresheet.dat");
+    outputFile <<setw(14)<<"Upper Sec."  <<setw(14)<<"Score req."  <<setw(14)<<plyrs[0]   <<setw(14)<<plyrs[1]   <<(pCount>2?plyrs[2]   :".")<<(pCount>3?plyrs[3]   :".")<<endl;
+    outputFile <<setw(14)<<"Aces"        <<setw(14)<<"Count 1s"    <<setw(14)<<cats[0][0] <<setw(14)<<cats[1][0] <<(pCount>2?cats[2][0] :'.')<<(pCount>3?cats[3][0] :'.')<<endl;;
+    outputFile <<setw(14)<<"Twos"        <<setw(14)<<"Count 2s"    <<setw(14)<<cats[0][1] <<setw(14)<<cats[1][1] <<(pCount>2?cats[2][1] :'.')<<(pCount>3?cats[3][1] :'.')<<endl;
+    outputFile <<setw(14)<<"Threes"      <<setw(14)<<"Count3s"     <<setw(14)<<cats[0][2] <<setw(14)<<cats[1][2] <<(pCount>2?cats[2][2] :'.')<<(pCount>3?cats[3][2] :'.')<<endl;
+    outputFile <<setw(14)<<"Fours"       <<setw(14)<<"Count 4s"    <<setw(14)<<cats[0][3] <<setw(14)<<cats[1][3] <<(pCount>2?cats[2][3] :'.')<<(pCount>3?cats[3][3] :'.')<<endl;
+    outputFile <<setw(14)<<"Fives"       <<setw(14)<<"Count 5s"    <<setw(14)<<cats[0][4] <<setw(14)<<cats[1][4] <<(pCount>2?cats[2][4] :'.')<<(pCount>3?cats[3][4] :'.')<<endl;
+    outputFile <<setw(14)<<"Sixes"       <<setw(14)<<"Count 6s"    <<setw(14)<<cats[0][5] <<setw(14)<<cats[1][5] <<(pCount>2?cats[2][5] :'.')<<(pCount>3?cats[3][5] :'.')<<endl;
+    outputFile <<setw(14)<<"Tot. Score"  <<setw(14)<<"Total"       <<setw(14)<<cats[0][13]<<setw(14)<<cats[1][13]<<(pCount>2?cats[2][13]:'.')<<(pCount>3?cats[3][13]:'.')<<endl;
+    outputFile <<setw(14)<<"Bonus points"<<setw(14)<<"Score 35"    <<setw(14)<<cats[0][14]<<setw(14)<<cats[1][14]<<(pCount>2?cats[2][14]:'.')<<(pCount>3?cats[3][14]:'.')<<endl;
+    outputFile <<setw(14)<<"Total sec."  <<setw(14)<<"Total"       <<setw(14)<<cats[0][15]<<setw(14)<<cats[1][15]<<(pCount>2?cats[2][15]:'.')<<(pCount>3?cats[3][15]:'.')<<endl;
+    outputFile <<setw(14)<<"Lower Sec"<<endl;
+    outputFile <<setw(14)<<"3 of a kind" <<setw(14)<<"Add all dice"<<setw(14)<<cats[0][6] <<setw(14)<<cats[1][6] <<(pCount>2?cats[2][6] :'.')<<(pCount>3?cats[3][6] :'.')<<endl;
+    outputFile <<setw(14)<<"4 of a kind" <<setw(14)<<"Add all dice"<<setw(14)<<cats[0][7] <<setw(14)<<cats[1][7] <<(pCount>2?cats[2][7] :'.')<<(pCount>3?cats[3][7] :'.')<<endl;
+    outputFile <<setw(14)<<"Full House"  <<setw(14)<<"Score 25"    <<setw(14)<<cats[0][8] <<setw(14)<<cats[1][8] <<(pCount>2?cats[2][8] :'.')<<(pCount>3?cats[3][8] :'.')<<endl;
+    outputFile <<setw(14)<<"Seq. of 4"   <<setw(14)<<"Score 30"    <<setw(14)<<cats[0][9] <<setw(14)<<cats[1][9] <<(pCount>2?cats[2][9] :'.')<<(pCount>3?cats[3][9] :'.')<<endl;
+    outputFile <<setw(14)<<"Seq. of 5"   <<setw(14)<<"Score 40"    <<setw(14)<<cats[0][10]<<setw(14)<<cats[1][10]<<(pCount>2?cats[2][10]:'.')<<(pCount>3?cats[3][10]:'.')<<endl;
+    outputFile <<setw(14)<<"Yahtzee"     <<setw(14)<<"Score 50"    <<setw(14)<<cats[0][11]<<setw(14)<<cats[1][11]<<(pCount>2?cats[2][11]:'.')<<(pCount>3?cats[3][11]:'.')<<endl;
+    outputFile <<setw(14)<<"Chance"      <<setw(14)<<"Add all dice"<<setw(14)<<cats[0][12]<<setw(14)<<cats[1][12]<<(pCount>2?cats[2][12]:'.')<<(pCount>3?cats[3][12]:'.')<<endl;
+    outputFile <<setw(14)<<"Ext. Yahtzee"<<setw(14)<<"Ext. Yahtzee"<<setw(14)<<cats[0][17]<<setw(14)<<cats[1][17]<<(pCount>2?cats[2][17]:'.')<<(pCount>3?cats[3][17]:'.')<<endl;
+    outputFile <<setw(14)<<"Bonus"       <<setw(14)<<"100 each"    <<setw(14)<<cats[0][16]<<setw(14)<<cats[1][16]<<(pCount>2?cats[2][16]:'.')<<(pCount>3?cats[3][16]:'.')<<endl;
+    outputFile <<setw(14)<<"Total sec."  <<setw(14)<<"Total"       <<setw(14)<<cats[0][18]<<setw(14)<<cats[1][18]<<(pCount>2?cats[2][18]:'.')<<(pCount>3?cats[3][18]:'.')<<endl;
+    outputFile <<setw(14)<<"Grand total" <<setw(14)<<"Final Score" <<setw(14)<<cats[0][19]<<setw(14)<<cats[1][19]<<(pCount>2?cats[2][19]:'.')<<(pCount>3?cats[3][19]:'.')<<endl;
+
 }
